@@ -1,0 +1,16 @@
+services:
+  - type: worker
+    name: ym-telegram-audio-distributor
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: SOURCE_CHAT_ID
+        sync: false
+      - key: DESTINATION_CHAT_ID
+        sync: false
+      - key: SWAMI_USER_ID
+        sync: false
